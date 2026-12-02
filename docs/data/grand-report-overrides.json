@@ -44,6 +44,51 @@
       "column-id": "C034",
       "repositories": [
         {
+          "name": "arangodb",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "cassandra",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "cassandra-exporter",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "ingress-nginx",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "kafka",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "minio",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "mistral-upstream",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "openmaxio-object-browser",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "postgres",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
           "name": "qubership-api-linter-service",
           "visual-value": "Not a Java project",
           "sort-by-value": "5"
@@ -563,6 +608,51 @@
     {
       "column-id": "C041",
       "repositories": [
+        {
+          "name": "arangodb",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "cassandra",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "cassandra-exporter",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "ingress-nginx",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "kafka",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "minio",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "mistral-upstream",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "openmaxio-object-browser",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "postgres",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
         {
           "name": "qubership-envgene-template",
           "visual-value": "Not a Java project",
