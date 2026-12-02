@@ -349,13 +349,28 @@
       "column-id": "C033",
       "repositories": [
         {
+          "name": "arangodb",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
           "name": "cassandra",
-          "visual-value": "Not applicable for forks",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "cassandra-exporter",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "ingress-nginx",
+          "visual-value": "3rd party fork",
           "sort-by-value": "5"
         },
         {
           "name": "kafka",
-          "visual-value": "Not applicable for forks",
+          "visual-value": "3rd party fork",
           "sort-by-value": "5"
         },
         {
@@ -364,8 +379,23 @@
           "sort-by-value": "5"
         },
         {
+          "name": "minio",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "mistral-upstream",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
+          "name": "openmaxio-object-browser",
+          "visual-value": "3rd party fork",
+          "sort-by-value": "5"
+        },
+        {
           "name": "postgres",
-          "visual-value": "Not applicable for forks",
+          "visual-value": "3rd party fork",
           "sort-by-value": "5"
         }
       ]
