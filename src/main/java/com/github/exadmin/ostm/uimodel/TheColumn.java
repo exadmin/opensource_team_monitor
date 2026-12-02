@@ -45,8 +45,12 @@ public class TheColumn {
     }
 
     public void setValue(String rowId, TheCellValue cellValue) {
-        if (!dataMapOverrides.containsKey(rowId))
+        if (!hasOverride(rowId))
             dataMap.put(rowId, cellValue);
+    }
+
+    public boolean hasOverride(String rowId) {
+        return dataMapOverrides.containsKey(rowId);
     }
 
     public void setOverridenValue(String rowId, TheCellValue cellValue) {

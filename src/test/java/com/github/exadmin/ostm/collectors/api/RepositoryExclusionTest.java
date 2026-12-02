@@ -67,16 +67,22 @@ public class RepositoryExclusionTest {
 
         TheCellValue override = new TheCellValue("Manual", SeverityLevel.SKIP);
         column.setOverridenValue("1", override);
+        column.setOverridenValue("2", override);
+        report.findColumn(TheColumnId.COL_REPO_SONAR_CODE_COVERAGE_METRIC).setOverridenValue("3", override);
         check.collectDataInto(report, gitHub, ROOT);
         assertSame(override, column.getValue("1"));
-        assertEquals(List.of("2", "3", "2", "3"), checked);
+        assertSame(override, column.getValue("2"));
+        assertEquals(List.of("2", "3", "3"), checked);
     }
 
     @Test
     public void batchChecksReceiveOnlyEligibleRepositories() {
         List<GitHubRepository> repositories = List.of(repository("1", List.of("moved-to-monorepo")),
-                repository("2", List.of()));
+                repository("2", List.of()), repository("3", List.of()));
         TheReportModel report = GrandReportModel.getGrandReportInstance();
+        TheColumn coverage = report.findColumn(TheColumnId.COL_REPO_SONAR_CODE_COVERAGE_METRIC);
+        TheCellValue override = new TheCellValue("Manual", SeverityLevel.SKIP);
+        coverage.setOverridenValue("3", override);
         List<String> checked = new ArrayList<>();
         AbstractBatchRepositoryCollector check = new AbstractBatchRepositoryCollector() {
             @Override
@@ -93,11 +99,11 @@ public class RepositoryExclusionTest {
         };
         check.collectDataInto(report, facade(repositories), ROOT);
         assertEquals(List.of("2"), checked);
-        assertEquals(2, repositories.size());
-        assertEquals(SeverityLevel.SKIP,
-                report.findColumn(TheColumnId.COL_REPO_SONAR_CODE_COVERAGE_METRIC).getValue("1").getSeverityLevel());
+        assertEquals(3, repositories.size());
+        assertEquals(SeverityLevel.SKIP, coverage.getValue("1").getSeverityLevel());
+        assertSame(override, coverage.getValue("3"));
         checked.clear();
-        check.collectDataInto(report, facade(List.of(repositories.getFirst())), ROOT);
+        check.collectDataInto(report, facade(List.of(repositories.getFirst(), repositories.getLast())), ROOT);
         assertTrue(checked.isEmpty());
     }
 

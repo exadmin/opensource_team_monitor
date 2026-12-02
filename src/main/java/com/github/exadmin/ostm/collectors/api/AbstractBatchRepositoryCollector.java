@@ -17,6 +17,9 @@ public abstract class AbstractBatchRepositoryCollector extends AbstractCollector
         TheColumn column = getColumnToAddValueInto(report);
         List<GitHubRepository> eligibleRepositories = new ArrayList<>();
         for (GitHubRepository repository : gitHub.getAllRepositories("Netcracker")) {
+            if (column.hasOverride(repository.getId())) {
+                continue;
+            }
             TheCellValue skipped = RepositoryCheckPolicy.skippedValue(repository);
             if (skipped != null) {
                 column.setValue(repository.getId(), skipped);

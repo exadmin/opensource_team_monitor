@@ -17,6 +17,9 @@ public abstract class AbstractOneRepositoryCollector extends AbstractCollector {
 
         List<GitHubRepository> allRepositories = gitHubFacade.getAllRepositories("Netcracker");
         for (GitHubRepository repo : allRepositories) {
+            if (column.hasOverride(repo.getId())) {
+                continue;
+            }
             TheCellValue skipped = RepositoryCheckPolicy.skippedValue(repo);
             if (skipped != null) {
                 column.setValue(repo.getId(), skipped);
